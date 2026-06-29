@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCareer AI | AI-Powered Career Guidance & Internship Project</title>
+    <!-- Meta Descriptions for SEO -->
+    <meta name="description" content="SmartCareer AI is an advanced career guidance platform featuring an AI chatbot, resume analyzer, visual roadmap explorer, and mock interview preparations. Developed as an IT internship project.">
+    <meta name="author" content="Jayul Patel Digvijaybhai">
+    
+    <!-- Google Fonts - Outfit for Headings, Inter for Body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- jsPDF Library for PDF Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="dark-theme">
+    <!-- Custom Cursor Trail -->
+    <div class="custom-cursor" id="customCursor"></div>
+    <div class="custom-cursor-dot" id="customCursorDot"></div>
+    <!-- Background Particle Wrapper -->
+    <div class="particle-container" id="particleContainer"></div>
+    <!-- Background Decorative Elements -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <!-- Toggle for Sidebar (Mobile Only) -->
+    <button class="mobile-nav-toggle" aria-label="Toggle navigation menu" id="mobileNavToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-logo">
+                <i class="fas fa-brain logo-icon"></i>
+                <div class="pulse-dot"></div>
+            </div>
+            <div class="brand-text">
+                <h2>SmartCareer <span>AI</span></h2>
+                <p>IT Internship Project</p>
+            </div>
+        </div>
+        <nav class="sidebar-menu">
+            <ul>
+                <li><a href="#home" class="nav-link active" data-section="home"><i class="fas fa-home"></i> <span>Home</span></a></li>
+                <li><a href="#about" class="nav-link" data-section="about"><i class="fas fa-info-circle"></i> <span>About Project</span></a></li>
+                <li><a href="#profile" class="nav-link" data-section="profile"><i class="fas fa-user-graduate"></i> <span>Student Profile</span></a></li>
+                <li><a href="#chatbot" class="nav-link" data-section="chatbot"><i class="fas fa-comments"></i> <span>AI Chatbot</span></a></li>
+                <li><a href="#builder" class="nav-link" data-section="builder"><i class="fas fa-file-signature"></i> <span>Resume Builder</span></a></li>
+                <li><a href="#analyzer" class="nav-link" data-section="analyzer"><i class="fas fa-file-invoice"></i> <span>Resume Analyzer</span></a></li>
+                <li><a href="#roadmap" class="nav-link" data-section="roadmap"><i class="fas fa-map-signs"></i> <span>Skill Roadmaps</span></a></li>
+                <li><a href="#interview" class="nav-link" data-section="interview"><i class="fas fa-user-tie"></i> <span>Interview Prep</span></a></li>
+                <li><a href="#contact" class="nav-link" data-section="contact"><i class="fas fa-envelope"></i> <span>Contact</span></a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="intern-mini-card">
+                <div class="mini-avatar">JP</div>
+                <div class="mini-info">
+                    <h4>Jayul Patel</h4>
+                    <p>IT Student (3rd Year)</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+    <!-- Main Content Area -->
+    <main class="main-content" id="mainContent">
+        <!-- 1. HOME SECTION -->
+        <section id="home" class="section active">
+            <header class="section-header">
+                <div class="header-breadcrumbs">SmartCareer AI &bull; Gateway</div>
+                <h1 class="visually-hidden">SmartCareer AI Homepage</h1>
+            </header>
+            <div class="hero-container">
+                <div class="hero-text-content">
+                    <div class="badge-new">
+                        <span class="pulse-ring"></span>
+                        <span class="badge-text">Interactive AI Career Engine v1.0</span>
+                    </div>
+                    <h2 class="hero-title">Shape Your IT Career Path with <span class="highlight-text">Intelligence</span></h2>
+                    <p class="hero-description">
+                        Navigate your career with AI-powered personalized roadmaps, dynamic resume evaluations, intelligent chatbot support, and interview mock ups. Built specifically for modern Information Technology graduates.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#chatbot" class="btn btn-primary scroll-trigger"><i class="fas fa-comment-dots"></i> Chat with AI</a>
+                        <a href="#roadmap" class="btn btn-secondary scroll-trigger"><i class="fas fa-route"></i> Explore Roadmaps</a>
+                    </div>
+            <div class="hero-text-center">
+                <div class="badge-new">
+                    <span class="pulse-ring"></span>
+                    <span class="badge-text">Interactive AI Career Engine v1.0</span>
+                </div>
+                <h2 class="hero-title">Shape Your IT Career Path with <span class="highlight-text">Intelligence</span></h2>
+                <p class="hero-description">
+                    Ask our AI Career Chatbot anything below to start mapping your future in Information Technology.
+                </p>
+            </div>
+                <div class="hero-visual-content">
+                    <div class="glass-dashboard-card">
+                        <div class="card-header-bar">
+                            <span class="dot-red"></span>
+                            <span class="dot-yellow"></span>
+                            <span class="dot-green"></span>
+                            <span class="card-bar-title">AI Engine Status</span>
+            <!-- Large Centered Chatbot Widget -->
+            <div class="home-chatbot-container glass-card">
+                <div class="chat-window">
+                    <div class="chat-window-header">
+                        <div class="chat-assistant-info">
+                            <div class="chat-avatar"><i class="fas fa-robot"></i></div>
+                            <div class="chat-status-text">
+                                <h4>SmartCareer AI Assistant</h4>
+                                <p><span class="online-indicator"></span> Ready to guide you</p>
+                            </div>
+                        </div>
+                        <div class="dashboard-body">
+                            <div class="stat-row">
+                                <div class="stat-item">
+                                    <span class="stat-value text-glow">98%</span>
+                                    <span class="stat-label">AI Accuracy</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">Active</span>
+                                    <span class="stat-label">System Status</span>
+                                </div>
+                        <button class="btn-clear-chat" id="clearHomeChatBtn" title="Clear Chat History"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                    <div class="chat-messages" id="homeChatMessages">
+                        <!-- AI Initial Message -->
+                        <div class="message ai-message">
+                            <div class="message-bubble">
+                                <p>Welcome to SmartCareer AI! I am your career advisor. Ask me about IT branch roadmaps, interview prep questions, or get feedback on your resume format.</p>
+                                <p>What role or technology interests you today?</p>
+                            </div>
+                            <div class="dashboard-progress-container">
+                                <div class="progress-title-row">
+                                    <span>Career Readiness Score</span>
+                                    <span class="percentage" id="hero-readiness-val">82%</span>
+                                </div>
+                                <div class="progress-bar-outer">
+                                    <div class="progress-bar-inner" style="width: 82%;"></div>
+                                </div>
+                            </div>
+                            <div class="dashboard-chart-container" style="margin-bottom: 24px; height: 90px;">
+                                <canvas id="heroDashboardChart" style="width: 100%; height: 100%;"></canvas>
+                            </div>
+                            <div class="ai-activity-feed">
+                                <div class="activity-item">
+                                    <i class="fas fa-check-circle activity-icon success"></i>
+                                    <div class="activity-text">
+                                        <p class="activity-title">Resume score updated</p>
+                                        <p class="activity-time">Just now</p>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <i class="fas fa-project-diagram activity-icon warning"></i>
+                                    <div class="activity-text">
+                                        <p class="activity-title">Frontend Roadmap generated</p>
+                                        <p class="activity-time">5 mins ago</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="message-time">10:13 AM</span>
+                        </div>
+                    </div>
+                    <!-- Typing Indicator -->
+                    <div class="typing-indicator" id="homeTypingIndicator">
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                    <!-- Suggestions inside the chat layout for convenience -->
+                    <div class="home-suggestion-badges">
+                        <button class="home-suggest-btn" data-question="What are the best IT career paths for 2026?">Best IT Paths</button>
+                        <button class="home-suggest-btn" data-question="What skills are needed for Frontend Web Development?">Frontend Web Dev</button>
+                        <button class="home-suggest-btn" data-question="How should I prepare for a junior software engineer interview?">Junior Interview Prep</button>
+                        <button class="home-suggest-btn" data-question="What projects should an IT student build for an internship?">Internship Projects</button>
+                    </div>
+                    <form class="chat-input-area" id="homeChatForm">
+                        <input type="text" id="homeChatInput" placeholder="Type your career query (e.g., frontend developer, resume tips, interview prep)..." required autocomplete="off">
+                        <button type="submit" class="btn-send" id="homeSendBtn" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <!-- Features Quick Grid -->
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper color-cyan">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Chatbot Assistant</h3>
+                    <p>Get instant guidance, career path answers, and technology recommendations tailored to IT streams.</p>
+                    <a href="#chatbot" class="btn btn-outline btn-sm scroll-trigger" style="margin-top: 12px;">Open Fullscreen Chat</a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper color-blue">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+                    <h3>Resume Builder</h3>
+                    <p>Build a professional resume with our live preview tool and export it instantly as a vector-based PDF document.</p>
+                    <a href="#builder" class="btn btn-outline btn-sm scroll-trigger" style="margin-top: 12px;">Create Resume</a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper color-green">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                    <h3>Resume Audit Tool</h3>
+                    <h3>Resume Analyzer</h3>
+                    <p>Upload your resume and receive immediate AI score calculations along with keyword and format warnings.</p>
+                    <a href="#analyzer" class="btn btn-outline btn-sm scroll-trigger" style="margin-top: 12px;">Analyze Resume</a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper color-blue">
+                        <i class="fas fa-map-marked-alt"></i>
+            </div>
+            
+            <!-- Dashboard Chart Stats Below Chatbot -->
+            <div class="dashboard-stats-card glass-card" style="margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center;">
+                <div>
+                    <h3 style="font-family: var(--font-heading); margin-bottom: 12px;">Interactive AI Career Engine Status</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 16px;">
+                        The system scans live academic datasets, branch curriculum criteria (Branch Code 16), and corporate recruitment trends to output precision recommendations.
+                    </p>
+                    <div class="stat-row" style="margin-bottom: 0;">
+                        <div class="stat-item">
+                            <span class="stat-value text-glow">98%</span>
+                            <span class="stat-label">AI Accuracy</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">Active</span>
+                            <span class="stat-label">System Status</span>
+                        </div>
+                    </div>
+                    <h3>Interactive Roadmaps</h3>
+                    <p>Navigate milestones, key programming stacks, and learning sequences for standard roles.</p>
+                </div>
+                <div>
+                    <div class="dashboard-progress-container">
+                        <div class="progress-title-row">
+                            <span>Career Readiness Index</span>
+                            <span class="percentage" id="hero-readiness-val">82%</span>
+                        </div>
+                        <div class="progress-bar-outer">
+                            <div class="progress-bar-inner" style="width: 82%;"></div>
+                        </div>
+                    </div>
+                    <div class="dashboard-chart-container" style="height: 100px;">
+                        <canvas id="heroDashboardChart" style="width: 100%; height: 100%;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 2. ABOUT SECTION -->
+        <section id="about" class="section">
+            <header class="section-header">
+                <span class="section-subtitle">PROJECT OVERVIEW</span>
+                <h2 class="section-title">About SmartCareer AI</h2>
+                <div class="underline"></div>
+            </header>
+            <div class="about-grid">
+                <div class="about-card glass-card project-purpose">
+                    <div class="card-icon-header">
+                        <i class="fas fa-bullseye"></i>
+                        <h3>Project Purpose</h3>
+                    </div>
+                    <p>
+                        <strong>SmartCareer AI</strong> is an innovative web application developed as part of an academic internship. In today's fast-changing technology ecosystem, students and entry-level professionals face a massive gap in choosing appropriate learning resources, evaluating resumes, and preparing for job interviews.
+                    </p>
+                    <p>
+                        This platform harnesses simulated intelligence tools to streamline career selection, giving students structured, responsive advice on IT career tracks (Branch Code 16) and direct insights on improving their professional profiles.
+                    </p>
+                </div>
+                <div class="about-card glass-card project-objectives">
+                    <div class="card-icon-header">
+                        <i class="fas fa-list-check"></i>
+                        <h3>Key Objectives</h3>
+                    </div>
+                    <ul class="objectives-list">
+                        <li>
+                            <div class="obj-num">01</div>
+                            <div class="obj-text">
+                                <strong>Interactive AI Simulation:</strong> Leverage clientside natural language handling to simulate realistic career advice conversations.
+                            </div>
+                        </li>
+                        <li>
+                            <div class="obj-num">02</div>
+                            <div class="obj-text">
+                                <strong>Automated Resume Parsing:</strong> Provide detailed formatting checks, score calculations, and missing keyword detection.
+                            </div>
+                        </li>
+                        <li>
+                            <div class="obj-num">03</div>
+                            <div class="obj-text">
+                                <strong>Structured Pathways:</strong> Outline dynamic step-by-step career tracks for Frontend, Backend, Fullstack, and Data fields.
+                            </div>
+                        </li>
+                        <li>
+                            <div class="obj-num">04</div>
+                            <div class="obj-text">
+                                <strong>Interview Confidence:</strong> Offer a tailored database of interview questions categorized by domain with answers.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Tech Stacks Used in Project -->
+            <div class="tech-stack-section">
+                <h3>Technologies Used in Development</h3>
+                <div class="tech-badge-container">
+                    <span class="tech-badge"><i class="fab fa-html5 text-orange"></i> HTML5</span>
+                    <span class="tech-badge"><i class="fab fa-css3-alt text-blue"></i> CSS3 Grid & Flexbox</span>
+                    <span class="tech-badge"><i class="fab fa-js text-yellow"></i> Vanilla ES6+ JavaScript</span>
+                    <span class="tech-badge"><i class="fas fa-wind text-cyan"></i> Glassmorphic Design</span>
+                    <span class="tech-badge"><i class="fas fa-bezier-curve text-purple"></i> Dynamic CSS Animations</span>
+                </div>
+            </div>
+        </section>
+        <!-- 3. STUDENT PROFILE SECTION -->
+        <section id="profile" class="section">
+            <header class="section-header">
+                <span class="section-subtitle">CREDENTIALS</span>
+                <h2 class="section-title">Developer & Student Profile</h2>
+                <div class="underline"></div>
+            </header>
+            <div class="profile-container">
+                <div class="student-card glass-card">
+                    <!-- Glow effect behind profile -->
+                    <div class="card-glow"></div>
+                    
+                    <div class="student-card-header">
+                        <div class="avatar-container">
+                            <div class="avatar-ring"></div>
+                            <!-- Styled SVG illustration/Avatar for Professional Look -->
+                            <div class="profile-avatar">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                        </div>
+                        <div class="student-header-text">
+                            <h3>Jayul Patel Digvijaybhai</h3>
+                            <span class="student-badge">IT Intern & Developer</span>
+                            <p class="college-name"><i class="fas fa-university"></i> R.C Polytechnic Institute</p>
+                        </div>
+                    </div>
+                    <div class="student-details-grid">
+                        <div class="detail-item">
+                            <div class="detail-label"><i class="fas fa-id-card"></i> Enrollment No</div>
+                            <div class="detail-value">246400316133</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label"><i class="fas fa-code-branch"></i> Branch</div>
+                            <div class="detail-value">Information Technology (3rd Year)</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label"><i class="fas fa-hashtag"></i> Branch Code</div>
+                            <div class="detail-value">16</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label"><i class="fas fa-envelope"></i> Email Address</div>
+                            <div class="detail-value"><a href="mailto:pjayul501@gmail.com">pjayul501@gmail.com</a></div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label"><i class="fas fa-phone-alt"></i> Contact Number</div>
+                            <div class="detail-value"><a href="tel:9409492629">+91 9409492629</a></div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label"><i class="fas fa-briefcase"></i> Project Domain</div>
+                            <div class="detail-value">Web Application & AI Simulation</div>
+                        </div>
+                    </div>
+                    <div class="student-card-footer">
+                        <div class="profile-actions">
+                            <a href="mailto:pjayul501@gmail.com" class="btn btn-primary btn-sm"><i class="fas fa-paper-plane"></i> Contact Intern</a>
+                            <a href="#contact" class="btn btn-outline btn-sm scroll-trigger"><i class="fas fa-comments"></i> Leave Feedback</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="skills-card glass-card">
+                    <h3>Intern Key Skills & Focus</h3>
+                    <div class="skills-showcase">
+                        <div class="skill-category">
+                            <h4>Frontend Development</h4>
+                            <div class="skill-bars">
+                                <div class="skill-bar-item">
+                                    <div class="bar-info"><span>HTML5 / CSS3</span><span>90%</span></div>
+                                    <div class="bar-outer"><div class="bar-inner" style="width: 90%;"></div></div>
+                                </div>
+                                <div class="skill-bar-item">
+                                    <div class="bar-info"><span>JavaScript (ES6+)</span><span>80%</span></div>
+                                    <div class="bar-outer"><div class="bar-inner" style="width: 80%;"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <h4>IT Branch Core (Code 16)</h4>
+                            <div class="skill-bars">
+                                <div class="skill-bar-item">
+                                    <div class="bar-info"><span>Web Programming & Database</span><span>85%</span></div>
+                                    <div class="bar-outer"><div class="bar-inner" style="width: 85%;"></div></div>
+                                </div>
+                                <div class="skill-bar-item">
+                                    <div class="bar-info"><span>Software Engineering Concepts</span><span>75%</span></div>
+                                    <div class="bar-outer"><div class="bar-inner" style="width: 75%;"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accreditation-seal">
+                        <i class="fas fa-award seal-icon"></i>
+                        <div>
+                            <h5>Academic Internship Program</h5>
+                            <p>Certified Portfolio Project Validation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 4. AI CHATBOT SECTION -->
+        <section id="chatbot" class="section">
+            <header class="section-header">
+                <span class="section-subtitle">INTERACTIVE AI VOICE</span>
+                <h2 class="section-title">Career AI Assistant</h2>
+                <div class="underline"></div>
+            </header>
+            <div class="chat-container glass-card">
+                <!-- Left: Suggestions -->
+                <div class="chat-sidebar">
+                    <div class="chat-sidebar-header">
+                        <h3><i class="fas fa-lightbulb text-yellow"></i> Quick Prompts</h3>
+                        <p>Click a question to ask the AI assistant immediately.</p>
+                    </div>
+                    <div class="suggestion-list">
+                        <button class="suggestion-btn" data-question="What are the best IT career paths for 2026?">
+                            <i class="far fa-comments"></i> Best IT career paths for 2026?
+                        </button>
+                        <button class="suggestion-btn" data-question="How should I prepare for a junior software engineer interview?">
+                            <i class="far fa-comments"></i> Junior engineer interview prep?
+                        </button>
+                        <button class="suggestion-btn" data-question="What skills are needed for Frontend Web Development?">
+                            <i class="far fa-comments"></i> Frontend Web Dev skills?
+                        </button>
+                        <button class="suggestion-btn" data-question="What are typical interview questions for SQL and Databases?">
+                            <i class="far fa-comments"></i> SQL and Database questions?
+                        </button>
+                        <button class="suggestion-btn" data-question="What projects should an IT student build for an internship?">
+                            <i class="far fa-comments"></i> IT internship project ideas?
+                        </button>
+                    </div>
+                </div>
+                <!-- Right: Chat Window -->
+                <div class="chat-window">
+                    <div class="chat-window-header">
+                        <div class="chat-assistant-info">
+                            <div class="chat-avatar"><i class="fas fa-robot"></i></div>
+                            <div class="chat-status-text">
+                                <h4>SmartCareer AI Bot</h4>
+                                <p><span class="online-indicator"></span> Active AI System</p>
+                            </div>
+                        </div>
+                        <button class="btn-clear-chat" id="clearChatBtn" title="Clear Chat History"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- AI Initial Message -->
+                        <div class="message ai-message">
+                            <div class="message-bubble">
+                                <p>Hello! I am your SmartCareer AI Advisor. I can help guide you through various Information Technology roles, suggest roadmaps, check formatting concepts, and provide general career growth tips.</p>
+                                <p>What tech stack or role are you interested in today?</p>
+                            </div>
+                            <span class="message-time">10:13 AM</span>
+                        </div>
+                    </div>
+                    <!-- Typing Indicator -->
+                    <div class="typing-indicator" id="typingIndicator">
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                    <form class="chat-input-area" id="chatForm">
+                        <input type="text" id="chatInput" placeholder="Type your career query here (e.g., frontend developer, resume tips)..." required autocomplete="off">
+                        <button type="submit" class="btn-send" id="sendBtn" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <!-- 5. RESUME ANALYZER SECTION -->
+        <!-- 5. RESUME BUILDER SECTION -->
+        <section id="builder" class="section">
+            <header class="section-header">
+                <span class="section-subtitle">CREATIVE PORTFOLIO</span>
+                <h2 class="section-title">AI Resume Builder</h2>
+                <div class="underline"></div>
+            </header>
+            <div class="builder-container">
+                <!-- Left: Form Inputs -->
+                <div class="builder-form-panel glass-card">
+                    <h3>Resume Information</h3>
+                    <p>Enter your credentials below. The preview on the right will update in real-time.</p>
+                    
+                    <form id="resumeForm" class="builder-form">
+                        <!-- Personal Info -->
+                        <div class="form-section-title">Personal Details</div>
+                        <div class="form-row">
+                            <div class="form-group-builder">
+                                <label for="resName">Full Name</label>
+                                <input type="text" id="resName" placeholder="e.g. Jayul Patel" value="Jayul Patel Digvijaybhai">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group-builder">
+                                <label for="resEmail">Email Address</label>
+                                <input type="email" id="resEmail" placeholder="e.g. pjayul501@gmail.com" value="pjayul501@gmail.com">
+                            </div>
+                            <div class="form-group-builder">
+                                <label for="resPhone">Phone Number</label>
+                                <input type="text" id="resPhone" placeholder="e.g. 9409492629" value="9409492629">
+                            </div>
+                        </div>
+                        <!-- Education -->
+                        <div class="form-section-title">Education</div>
+                        <div class="form-row">
+                            <div class="form-group-builder">
+                                <label for="resDegree">Degree / Course</label>
+                                <input type="text" id="resDegree" placeholder="e.g. Diploma in Information Technology" value="Information Technology (3rd Year)">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group-builder">
+                                <label for="resSchool">College / Institute</label>
+                                <input type="text" id="resSchool" placeholder="e.g. R.C Polytechnic Institute" value="R.C Polytechnic Institute">
+                            </div>
+                            <div class="form-group-builder">
+                                <label for="resEduYear">Passing Year / Period</label>
+                                <input type="text" id="resEduYear" placeholder="e.g. 2023 - 2026" value="2023 - 2026">
+                            </div>
+                        </div>
+                        <!-- Technical Skills -->
+                        <div class="form-section-title">Skills</div>
+                        <div class="form-row">
+                            <div class="form-group-builder">
+                                <label for="resSkills">Technical Skills (Comma separated)</label>
+                                <input type="text" id="resSkills" placeholder="e.g. HTML5, CSS3, JavaScript, SQL, Java" value="HTML5, CSS3, JavaScript, SQL, Core Java, Git, Web APIs">
+                            </div>
+                        </div>
+                        <!-- Work / Internship Experience -->
+                        <div class="form-section-title">Experience</div>
+                        <div class="form-row">
+                            <div class="form-group-builder">
+                                <label for="resExpTitle">Job Title / Internship</label>
+                                <input type="text" id="resExpTitle" placeholder="e.g. Web Developer Intern" value="Web Developer Intern">
+                            </div>
+                            <div class="form-group-builder">
+                                <label for="resExpCompany">Company / Organization</label>
+                                <input type="text" id="resExpCompany" placeholder="e.g. SmartCareer AI Corp" value="SmartCareer AI Program">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group-builder">
+                                <label for="resExpDuration">Duration</label>
+                                <input type="text" id="resExpDuration" placeholder="e.g. Jan 2026 - Present" value="May 2026 - July 2026">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group-builder">
+                                <label for="resExpDetails">Key Responsibilities / Duties</label>
+                                <textarea id="resExpDetails" placeholder="e.g. Developed responsive web elements using HTML5, CSS3, and JavaScript..." rows="3">Developed clientside responsive modules and interactive elements for career planning workflows. Implemented simulated AI dialogue logic and verified performance indices.</textarea>
+                            </div>
+                        </div>
+                        <!-- Projects -->
+                        <div class="form-section-title">Projects</div>
+                        <div class="form-row">
+                            <div class="form-group-builder">
+                                <label for="resProjTitle">Project Title</label>
+                                <input type="text" id="resProjTitle" placeholder="e.g. SmartCareer AI Web App" value="SmartCareer AI Platform">
+                            </div>
+                            <div class="form-group-builder">
+                                <label for="resProjTech">Technologies Used</label>
+                                <input type="text" id="resProjTech" placeholder="e.g. HTML, CSS, JavaScript, jsPDF" value="HTML5, CSS3, JavaScript, jsPDF Library">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group-builder">
+                                <label for="resProjDesc">Project Description</label>
+                                <textarea id="resProjDesc" placeholder="e.g. An AI career guidance app featuring a simulated career counseling chatbot, resume analyzer, visual roadmap milestones..." rows="3">Created an interactive single-page application incorporating visual IT roadmaps, mock interview accordion datasets, and automatic vector PDF resume compilers.</textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <!-- Right: Live Preview & Actions -->
+                <div class="builder-preview-panel">
+                    <div class="preview-actions">
+                        <button type="button" class="btn btn-primary" id="downloadPdfBtn"><i class="fas fa-file-pdf"></i> Download PDF</button>
+                        <button type="button" class="btn btn-secondary" id="printResumeBtn"><i class="fas fa-print"></i> Print Resume</button>
+                    </div>
+                    <div class="resume-preview-wrapper">
+                        <!-- Paper Layout Container -->
+                        <div class="resume-paper" id="resumePaper">
+                            <div class="resume-header">
+                                <h1 id="prevName">Jayul Patel Digvijaybhai</h1>
+                                <div class="resume-contact">
+                                    <span id="prevEmail"><i class="fas fa-envelope"></i> pjayul501@gmail.com</span>
+                                    <span id="prevPhone"><i class="fas fa-phone-alt"></i> 9409492629</span>
+                                </div>
+                            </div>
+                            
+                            <div class="resume-section">
+                                <h3 class="resume-section-title">Education</h3>
+                                <div class="resume-item">
+                                    <div class="item-header">
+                                        <strong id="prevDegree">Information Technology (3rd Year)</strong>
+                                        <span id="prevEduYear">2023 - 2026</span>
+                                    </div>
+                                    <div class="item-sub" id="prevSchool">R.C Polytechnic Institute</div>
+                                </div>
+                            </div>
+                            <div class="resume-section">
+                                <h3 class="resume-section-title">Technical Skills</h3>
+                                <div id="prevSkills" class="resume-skills-list">
+                                    <!-- Dynamic skill badges/text -->
+                                </div>
+                            </div>
+                            <div class="resume-section">
+                                <h3 class="resume-section-title">Experience</h3>
+                                <div class="resume-item">
+                                    <div class="item-header">
+                                        <strong id="prevExpTitle">Web Developer Intern</strong>
+                                        <span id="prevExpDuration">May 2026 - July 2026</span>
+                                    </div>
+                                    <div class="item-sub" id="prevExpCompany">SmartCareer AI Program</div>
+                                    <p class="item-desc" id="prevExpDetails">Developed clientside responsive modules and interactive elements for career planning workflows. Implemented simulated AI dialogue logic and verified performance indices.</p>
+                                </div>
+                            </div>
+                            <div class="resume-section">
+                                <h3 class="resume-section-title">Projects</h3>
+                                <div class="resume-item">
+                                    <div class="item-header">
+                                        <strong id="prevProjTitle">SmartCareer AI Platform</strong>
+                                        <span id="prevProjTech">HTML5, CSS3, JavaScript, jsPDF Library</span>
+                                    </div>
+                                    <p class="item-desc" id="prevProjDesc">Created an interactive single-page application incorporating visual IT roadmaps, mock interview accordion datasets, and automatic vector PDF resume compilers.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 6. RESUME ANALYZER SECTION -->
+        <section id="analyzer" class="section">
+            <header class="section-header">
+                <span class="section-subtitle">PROFILE AUDITING</span>
+                <h2 class="section-title">AI Resume Analyzer</h2>
+                <div class="underline"></div>
+            </header>
+            <div class="analyzer-container">
+                <div class="analyzer-upload-panel glass-card">
+                    <div class="upload-icon-wrapper">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>Upload Resume for Review</h3>
+                    <p>Select your PDF, DOCX, or TXT file to evaluate metrics and receive immediate AI suggestions.</p>
+                    
+                    <div class="drop-zone" id="dropZone">
+                        <input type="file" id="resumeFileInput" accept=".pdf,.docx,.txt" class="file-input-hidden">
+                        <div class="drop-zone-prompt">
+                            <i class="far fa-file-pdf file-icon"></i>
+                            <p class="main-prompt">Drag & Drop file here or <span>Browse Files</span></p>
+                            <p class="sub-prompt">Supports PDF, DOCX, TXT (Max 5MB)</p>
+                        </div>
+                        <div class="drop-zone-selected" id="dropZoneSelected">
+                            <i class="fas fa-file-alt file-success-icon"></i>
+                            <p class="file-name-display" id="selectedFileName">resume.pdf</p>
+                            <button type="button" class="btn-remove-file" id="removeFileBtn"><i class="fas fa-times-circle"></i></button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-block" id="analyzeBtn" disabled>
+                        <i class="fas fa-microchip"></i> Analyze Resume
+                    </button>
+                    <!-- Scanning Simulation Overlay -->
+                    <div class="analysis-loading" id="analysisLoading">
+                        <div class="scanner-line"></div>
+                        <div class="spinner"></div>
+                        <h4 id="loadingStep">Reading PDF layout...</h4>
+                        <div class="loading-bar-container">
+                            <div class="loading-bar-fill" id="loadingBarFill"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Analysis Results Panel -->
+                <div class="analyzer-results-panel glass-card" id="analyzerResults">
+                    <div class="results-header">
+                        <h3>Analysis Results</h3>
+                        <span class="score-badge positive" id="overallScoreBadge">78/100</span>
+                    </div>
+                    <div class="results-body">
+                        <div class="score-circle-container">
+                            <svg class="score-ring-svg" width="120" height="120">
+                                <circle class="score-ring-bg" cx="60" cy="60" r="50" stroke-width="8" fill="transparent"/>
+                                <circle class="score-ring-fill" id="scoreRingFill" cx="60" cy="60" r="50" stroke-width="8" fill="transparent" stroke-dasharray="314.15" stroke-dashoffset="69.11"/>
+                            </svg>
+                            <div class="score-display">
+                                <span class="score-number" id="resultScoreText">78</span>
+                                <span class="score-max">/100</span>
+                            </div>
+                        </div>
+                        <div class="results-summary">
+                            <h4>AI Assessment Summary</h4>
+                            <p id="analysisSummaryText">Your resume exhibits a clean hierarchy and covers core technical frameworks. However, adding more project metrics and fixing format syntax can boost screening success rates.</p>
+                        </div>
+                        <div class="results-lists-grid">
+                            <div class="results-list-item strengths">
+                                <h5><i class="fas fa-check-circle text-green"></i> Key Strengths</h5>
+                                <ul id="strengthsList">
+                                    <li>Clear educational structure and branch mapping.</li>
+                                    <li>Solid selection of core languages (HTML, CSS, JS).</li>
+                                    <li>Contact sections correctly structured.</li>
+                                </ul>
+                            </div>
+                            <div class="results-list-item improvements">
+                                <h5><i class="fas fa-exclamation-triangle text-yellow"></i> Areas to Improve</h5>
+                                <ul id="improvementsList">
+                                    <li>Quantify projects (e.g., 'Improved loading speed by 20%').</li>
+                                    <li>Missing developer toolkits (Git, GitHub, NPM).</li>
+                                    <li>Resume summary is too generic, refine for IT engineering roles.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="keyword-match-section">
+                            <h5>Target IT Keyword Alignment</h5>
+                            <div class="keyword-badges" id="keywordBadges">
+                                <span class="keyword-badge match"><i class="fas fa-check"></i> HTML5</span>
+                                <span class="keyword-badge match"><i class="fas fa-check"></i> CSS3</span>
+                                <span class="keyword-badge match"><i class="fas fa-check"></i> JavaScript</span>
+                                <span class="keyword-badge miss"><i class="fas fa-times"></i> Git & Version Control</span>
+                                <span class="keyword-badge miss"><i class="fas fa-times"></i> Web APIs</span>
+                                <span class="keyword-badge match"><i class="fas fa-check"></i> Database (SQL)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 6. SKILL ROADMAP SECTION -->
+        <section id="roadmap" class="section">
+            <header class="section-header">
+                <span class="section-subtitle">CAREER TRACKING</span>
+                <h2 class="section-title">IT Skill Roadmaps</h2>
+                <div class="underline"></div>
+            </header>
+            <div class="roadmap-container">
+                <div class="roadmap-tabs">
+                    <button class="roadmap-tab-btn active" data-roadmap="frontend">
+                        <i class="fab fa-html5"></i> Frontend Developer
+                    </button>
+                    <button class="roadmap-tab-btn" data-roadmap="backend">
+                        <i class="fas fa-server"></i> Backend Developer
+                    </button>
+                    <button class="roadmap-tab-btn" data-roadmap="fullstack">
+                        <i class="fas fa-laptop-code"></i> Fullstack Web Engineer
+                    </button>
+                    <button class="roadmap-tab-btn" data-roadmap="datascience">
+                        <i class="fas fa-chart-line"></i> Data Analyst / Scientist
+                    </button>
+                </div>
+                <div class="roadmap-display glass-card">
+                    <div class="roadmap-meta">
+                        <h3 id="roadmapTitle">Frontend Developer Career Path</h3>
+                        <p id="roadmapDescription">Master visual rendering, responsive styles, dynamic logic, and framework ecosystems to build high-performance client web applications.</p>
+                    </div>
+                    <div class="roadmap-timeline" id="roadmapTimeline">
+                        <!-- Content dynamically injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 7. INTERVIEW PREPARATION SECTION -->
+        <section id="interview" class="section">
+            <header class="section-header">
+                <span class="section-subtitle">JOB READY</span>
+                <h2 class="section-title">Interview Preparation Suite</h2>
+                <div class="underline"></div>
+            </header>
+            <div class="interview-grid">
+                <!-- Left: Selector and Questions Accordion -->
+                <div class="interview-questions-panel glass-card">
+                    <div class="panel-header-row">
+                        <h3>Mock Interview Questions</h3>
+                        <div class="domain-selector-wrapper">
+                            <label for="interviewDomainSelect" class="visually-hidden">Select Domain</label>
+                            <select id="interviewDomainSelect" class="styled-select">
+                                <option value="webdev">Web Development (HTML/CSS/JS)</option>
+                                <option value="database">Databases & SQL</option>
+                                <option value="java">Core Java Concepts</option>
+                                <option value="softwareeng">Software Engineering</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="questions-accordion" id="questionsAccordion">
+                        <!-- Questions dynamically loaded by JavaScript -->
+                    </div>
+                </div>
+                <!-- Right: Universal Interview Tips -->
+                <div class="interview-tips-panel glass-card">
+                    <h3><i class="fas fa-lightbulb text-yellow"></i> Essential Interview Tips</h3>
+                    <div class="tips-list">
+                        <div class="tip-card">
+                            <div class="tip-number">1</div>
+                            <div class="tip-content">
+                                <h4>Use the STAR Method</h4>
+                                <p>When answering situational questions, structure your answers: <strong>S</strong>ituation, <strong>T</strong>ask, <strong>A</strong>ction, <strong>R</strong>esult. Focus on your actions and technical decisions.</p>
+                            </div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-number">2</div>
+                            <div class="tip-content">
+                                <h4>Master JavaScript Core</h4>
+                                <p>Be ready to explain closures, hoisting, scope, execution context, promises, and async/await. Write dry, clean functions when asked to code.</p>
+                            </div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-number">3</div>
+                            <div class="tip-content">
+                                <h4>Relate to Branch Code 16</h4>
+                                <p>As an Information Technology student, emphasize your database connectivity knowledge, networking protocols (HTTP/HTTPS), and OOP structures.</p>
+                            </div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-number">4</div>
+                            <div class="tip-content">
+                                <h4>Ask Questions at the End</h4>
+                                <p>Always prepare 2-3 thoughtful questions for the interviewers, such as questions about their deployment workflows, tech stack evolution, or onboarding processes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 8. CONTACT SECTION -->
+        <section id="contact" class="section">
+            <header class="section-header">
+                <span class="section-subtitle">GET IN TOUCH</span>
+                <h2 class="section-title">Contact & Feedback</h2>
+                <div class="underline"></div>
+            </header>
+            <div class="contact-grid">
+                <!-- Contact Form -->
+                <div class="contact-form-card glass-card">
+                    <h3>Send a Message</h3>
+                    <p>Have questions or feedback regarding this internship project? Fill out the form below.</p>
+                    
+                    <form id="contactForm" class="styled-form">
+                        <div class="form-group">
+                            <input type="text" id="contactName" required placeholder=" " class="form-input">
+                            <label for="contactName" class="form-label">Full Name</label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="email" id="contactEmail" required placeholder=" " class="form-input">
+                            <label for="contactEmail" class="form-label">Email Address</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="contactSubject" required placeholder=" " class="form-input">
+                            <label for="contactSubject" class="form-label">Subject</label>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="contactMessage" required placeholder=" " class="form-input textarea-input"></textarea>
+                            <label for="contactMessage" class="form-label">Your Message</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block" id="contactSubmitBtn">
+                            <i class="fas fa-paper-plane"></i> Submit Message
+                        </button>
+                    </form>
+                    <!-- Form Success Notification Toast -->
+                    <div class="form-success-toast" id="formSuccessToast">
+                        <div class="toast-content">
+                            <i class="fas fa-check-circle success-check-icon"></i>
+                            <div class="toast-text">
+                                <h5>Message Received!</h5>
+                                <p>Thank you. Your message has been sent to Jayul Patel.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Student Info Card -->
+                <div class="contact-info-card glass-card">
+                    <h3>Internship Details</h3>
+                    <div class="info-logo-badge">
+                        <i class="fas fa-id-badge info-badge-icon"></i>
+                        <div>
+                            <h4>SmartCareer AI Project</h4>
+                            <p>Information Technology Branch Portfolio</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-list">
+                        <div class="info-list-item">
+                            <i class="fas fa-user-circle"></i>
+                            <div>
+                                <p class="info-lbl">Student Name</p>
+                                <p class="info-val">Jayul Patel Digvijaybhai</p>
+                            </div>
+                        </div>
+                        <div class="info-list-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div>
+                                <p class="info-lbl">College</p>
+                                <p class="info-val">R.C Polytechnic Institute</p>
+                            </div>
+                        </div>
+                        <div class="info-list-item">
+                            <i class="fas fa-id-card-alt"></i>
+                            <div>
+                                <p class="info-lbl">Enrollment Number</p>
+                                <p class="info-val">246400316133</p>
+                            </div>
+                        </div>
+                        <div class="info-list-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <p class="info-lbl">Email</p>
+                                <p class="info-val"><a href="mailto:pjayul501@gmail.com">pjayul501@gmail.com</a></p>
+                            </div>
+                        </div>
+                        <div class="info-list-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <p class="info-lbl">Phone</p>
+                                <p class="info-val"><a href="tel:9409492629">+91 9409492629</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Professional Footer -->
+        <footer class="main-footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>SmartCareer <span>AI</span></h3>
+                    <p>An AI-driven career exploration platform built for IT students to bridge academic learnings and modern industry standards.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home" class="scroll-trigger">Home</a></li>
+                        <li><a href="#about" class="scroll-trigger">About Project</a></li>
+                        <li><a href="#profile" class="scroll-trigger">Profile Card</a></li>
+                        <li><a href="#chatbot" class="scroll-trigger">AI Chatbot</a></li>
+                        <li><a href="#analyzer" class="scroll-trigger">Resume Analyzer</a></li>
+                    </ul>
+                </div>
+                <div class="footer-credentials">
+                    <h4>Internship Details</h4>
+                    <p><strong>Intern:</strong> Jayul Patel Digvijaybhai</p>
+                    <p><strong>Enrollment:</strong> 246400316133</p>
+                    <p><strong>Branch:</strong> Information Technology (Code 16)</p>
+                    <p><strong>Institution:</strong> R.C Polytechnic Institute</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SmartCareer AI. All Rights Reserved. Crafted by Jayul Patel (IT Branch).</p>
+            </div>
+        </footer>
+    </main>
+    
+    <!-- Script -->
+    <script src="app.js"></script>
+</body>
+</html>
